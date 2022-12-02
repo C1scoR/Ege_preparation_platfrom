@@ -32,7 +32,7 @@ func (ch *CourseHandler) CreateCourse() echo.HandlerFunc {
 			return c.JSON(fasthttp.StatusBadRequest, err.Error())
 		}
 
-		file, fileheader, _ := c.Request().FormFile("picture")
+		file, fileheader, err := c.Request().FormFile("picture")
 		if err != nil {
 			return c.JSON(fasthttp.StatusBadRequest, err.Error())
 		}
