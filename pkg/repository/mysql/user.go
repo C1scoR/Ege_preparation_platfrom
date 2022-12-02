@@ -2,8 +2,8 @@ package mysql
 
 import (
 	"context"
+	"ege_preparation_platform/pkg/repository"
 	"errors"
-	"online-learning-platform/domain"
 
 	"database/sql"
 
@@ -15,11 +15,11 @@ type mysqlUserRepository struct {
 }
 
 // NewMySQLUserRepository is constructor of MySQL repository
-func NewMySQLUserRepository(Conn *sql.DB) domain.UserMySQLRepository {
+func NewMySQLUserRepository(Conn *sql.DB) repository.UserMySQLRepository {
 	return &mysqlUserRepository{Conn}
 }
 
-func (db *mysqlUserRepository) SelectUserLogin(ctx context.Context, req domain.LoginRequest) (user domain.User, err error) {
+func (db *mysqlUserRepository) SelectUserLogin(ctx context.Context, req repository.LoginRequest) (user repository.User, err error) {
 	query := `SELECT id, email, password, name, picture, role, dtm_crt, dtm_upd FROM user WHERE email = ? AND deleted = 0`
 	log.Debug(query)
 
@@ -40,7 +40,7 @@ func (db *mysqlUserRepository) SelectUserLogin(ctx context.Context, req domain.L
 	return
 }
 
-func (db *mysqlUserRepository) InsertUser(ctx context.Context, req domain.UserRequest) (id int64, err error) {
+func (db *mysqlUserRepository) InsertUser(ctx context.Context, req repository.UserRequest) (id int64, err error) {
 	query := `INSERT INTO user (email, password, name, picture, role, deleted, dtm_crt, dtm_upd) VALUES (?, ?, ?, ?, ?, ?, NOW(), NOW())`
 	log.Debug(query)
 
@@ -66,7 +66,7 @@ func (db *mysqlUserRepository) InsertUser(ctx context.Context, req domain.UserRe
 	return
 }
 
-func (db *mysqlUserRepository) SelectUserByID(ctx context.Context, id int64) (user domain.User, err error) {
+func (db *mysqlUserRepository) SelectUserByID(ctx context.Context, id int64) (user repository.User, err error) {
 	query := `SELECT id, email, name, picture, role, dtm_crt, dtm_upd FROM user WHERE id = ? AND deleted = 0`
 	log.Debug(query)
 

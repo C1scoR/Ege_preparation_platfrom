@@ -1,15 +1,15 @@
 package http
 
 import (
-	"ege_preparation_platform/domain"
-	"online-learning-platform/features/delivery/http/handler"
+	"ege_preparation_platform/internal/v1/handler"
+	"ege_preparation_platform/pkg/repository"
 	"os"
 
 	"github.com/labstack/echo/v4"
 	"github.com/labstack/echo/v4/middleware"
 )
 
-func RouteAPI(e *echo.Echo, category domain.CategoryUsecase, user domain.UserUsecase, course domain.CourseUsecase, transaction domain.TransactionUsecase) {
+func RouteAPI(e *echo.Echo, category repository.CategoryUsecase, user repository.UserUsecase, course repository.CourseUsecase, transaction repository.TransactionUsecase) {
 	handlerCategory := handler.CategoryHandler{CategoryUsecase: category}
 	handlerUser := handler.UserHandler{UserUsecase: user}
 	handlerCourse := handler.CourseHandler{CourseUsecase: course}

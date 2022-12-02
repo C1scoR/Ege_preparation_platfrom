@@ -2,8 +2,8 @@ package mysql
 
 import (
 	"context"
+	"ege_preparation_platform/pkg/repository"
 	"errors"
-	"online-learning-platform/domain"
 	"strings"
 
 	"database/sql"
@@ -16,11 +16,11 @@ type mysqlCourseRepository struct {
 }
 
 // NewMySQLCourseRepository is constructor of MySQL repository
-func NewMySQLCourseRepository(Conn *sql.DB) domain.CourseMySQLRepository {
+func NewMySQLCourseRepository(Conn *sql.DB) repository.CourseMySQLRepository {
 	return &mysqlCourseRepository{Conn}
 }
 
-func (db *mysqlCourseRepository) InsertCourse(ctx context.Context, req domain.CourseRequest) (id int64, err error) {
+func (db *mysqlCourseRepository) InsertCourse(ctx context.Context, req repository.CourseRequest) (id int64, err error) {
 	query := `INSERT INTO course (category_id, name, detail, price, picture, dtm_crt, dtm_upd) VALUES (?, ?, ?, ?, ?, NOW(), NOW())`
 	log.Debug(query)
 
@@ -46,7 +46,7 @@ func (db *mysqlCourseRepository) InsertCourse(ctx context.Context, req domain.Co
 	return
 }
 
-func (db *mysqlCourseRepository) SelectCourseByID(ctx context.Context, id int64) (course domain.Course, err error) {
+func (db *mysqlCourseRepository) SelectCourseByID(ctx context.Context, id int64) (course repository.Course, err error) {
 	query := `SELECT id, category_id, name, detail, price, picture, dtm_crt, dtm_upd FROM course WHERE id = ?`
 	log.Debug(query)
 
@@ -67,7 +67,7 @@ func (db *mysqlCourseRepository) SelectCourseByID(ctx context.Context, id int64)
 	return
 }
 
-func (db *mysqlCourseRepository) SelectAllCourse(ctx context.Context, page, limit int64, search string, sort string, categoryId ...*string) (course []domain.Course, err error) {
+func (db *mysqlCourseRepository) SelectAllCourse(ctx context.Context, page, limit int64, search string, sort string, categoryId ...*string) (course []repository.Course, err error) {
 	query := `SELECT id, category_id, name, detail, price, picture, dtm_crt, dtm_upd FROM course`
 
 	if categoryId[0] != nil {
@@ -104,7 +104,7 @@ func (db *mysqlCourseRepository) SelectAllCourse(ctx context.Context, page, limi
 	defer rows.Close()
 
 	for rows.Next() {
-		var i domain.Course
+		var i repository.Course
 		err = rows.Scan(&i.ID, &i.CategoryID, &i.Name, &i.Detail, &i.Price, &i.Picture, &i.DtmCrt, &i.DtmUpd)
 		if err != nil {
 			log.Error(err)
@@ -117,7 +117,7 @@ func (db *mysqlCourseRepository) SelectAllCourse(ctx context.Context, page, limi
 	return
 }
 
-func (db *mysqlCourseRepository) EditCourse(ctx context.Context, req domain.CourseRequest, id int64) (err error) {
+func (db *mysqlCourseRepository) EditCourse(ctx context.Context, req repository.CourseRequest, id int64) (err error) {
 	query := `UPDATE course SET category_id = ?, name = ?, detail = ?, price = ?, picture = ? WHERE id = ?`
 	log.Debug(query)
 

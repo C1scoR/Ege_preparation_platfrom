@@ -2,8 +2,8 @@ package mysql
 
 import (
 	"context"
+	"ege_preparation_platform/pkg/repository"
 	"errors"
-	"online-learning-platform/domain"
 
 	"database/sql"
 
@@ -15,11 +15,11 @@ type mysqlTransactionRepository struct {
 }
 
 // NewMySQLTransactionRepository is constructor of MySQL repository
-func NewMySQLTransactionRepository(Conn *sql.DB) domain.TransactionMySQLRepository {
+func NewMySQLTransactionRepository(Conn *sql.DB) repository.TransactionMySQLRepository {
 	return &mysqlTransactionRepository{Conn}
 }
 
-func (db *mysqlTransactionRepository) InsertTransaction(ctx context.Context, req domain.TransactionRequest) (id int64, err error) {
+func (db *mysqlTransactionRepository) InsertTransaction(ctx context.Context, req repository.TransactionRequest) (id int64, err error) {
 	query := `INSERT INTO transaction (user_id, course_id, price, dtm_crt, dtm_upd) VALUES (?, ?, ?, NOW(), NOW())`
 	log.Debug(query)
 
@@ -44,7 +44,7 @@ func (db *mysqlTransactionRepository) InsertTransaction(ctx context.Context, req
 	return
 }
 
-func (db *mysqlTransactionRepository) SelectTransactionByID(ctx context.Context, id int64) (transaction domain.Transaction, err error) {
+func (db *mysqlTransactionRepository) SelectTransactionByID(ctx context.Context, id int64) (transaction repository.Transaction, err error) {
 	query := `SELECT id, user_id, course_id, price, dtm_crt, dtm_upd FROM transaction WHERE id = ?`
 	log.Debug(query)
 

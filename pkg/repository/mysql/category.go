@@ -2,8 +2,8 @@ package mysql
 
 import (
 	"context"
+	"ege_preparation_platform/pkg/repository"
 	"errors"
-	"online-learning-platform/domain"
 	"strconv"
 
 	"database/sql"
@@ -16,7 +16,7 @@ type mysqlCategoryRepository struct {
 }
 
 // NewMySQLCategoryRepository is constructor of MySQL repository
-func NewMySQLCategoryRepository(Conn *sql.DB) domain.CategoryMySQLRepository {
+func NewMySQLCategoryRepository(Conn *sql.DB) repository.CategoryMySQLRepository {
 	return &mysqlCategoryRepository{Conn}
 }
 
@@ -40,7 +40,7 @@ func (db *mysqlCategoryRepository) InsertCategory(ctx context.Context, name stri
 	return
 }
 
-func (db *mysqlCategoryRepository) SelectCategoryByID(ctx context.Context, id int64) (category domain.Category, err error) {
+func (db *mysqlCategoryRepository) SelectCategoryByID(ctx context.Context, id int64) (category repository.Category, err error) {
 	query := `SELECT id, name, dtm_crt, dtm_upd FROM category WHERE id = ?`
 	log.Debug(query)
 
@@ -61,7 +61,7 @@ func (db *mysqlCategoryRepository) SelectCategoryByID(ctx context.Context, id in
 	return
 }
 
-func (db *mysqlCategoryRepository) SelectAllCategory(ctx context.Context, page, limit int64, sort string) (category []domain.Category, err error) {
+func (db *mysqlCategoryRepository) SelectAllCategory(ctx context.Context, page, limit int64, sort string) (category []repository.Category, err error) {
 	var query string
 	if sort == "popular" || sort == "unpopular" {
 		query = `SELECT c.name, COUNT(co.category_id) AS most_popular FROM transaction t
@@ -98,7 +98,7 @@ func (db *mysqlCategoryRepository) SelectAllCategory(ctx context.Context, page, 
 		defer rows.Close()
 
 		for rows.Next() {
-			var i domain.Category
+			var i repository.Category
 			err = rows.Scan(&i.Name, &i.Count)
 			if err != nil {
 				log.Error(err)
@@ -130,7 +130,7 @@ func (db *mysqlCategoryRepository) SelectAllCategory(ctx context.Context, page, 
 		defer rows.Close()
 
 		for rows.Next() {
-			var i domain.Category
+			var i repository.Category
 			err = rows.Scan(&i.ID, &i.Name, &i.DtmCrt, &i.DtmUpd)
 			if err != nil {
 				log.Error(err)
