@@ -1,13 +1,13 @@
 package main
 
 import (
-	"ege_preparation_platform/features/delivery/http"
-	"ege_preparation_platform/features/usecase"
 	"ege_preparation_platform/internal/config"
+	v1 "ege_preparation_platform/internal/v1"
 	"ege_preparation_platform/pkg/repository/mysql"
+	"ege_preparation_platform/pkg/usecase"
 	"fmt"
 
-	"ege_preparation_platform/utils/database"
+	"ege_preparation_platform/pkg/utils/database"
 
 	"github.com/labstack/echo/v4"
 	"github.com/labstack/echo/v4/middleware"
@@ -36,7 +36,7 @@ func main() {
 	transactionRepo := mysql.NewMySQLTransactionRepository(&dbConn)
 	transactionUsecase := usecase.NewTransactionUsecase(transactionRepo, courseRepo)
 
-	http.RouteAPI(e, categoryUsecase, userUsecase, courseUsecase, transactionUsecase)
+	v1.RouteAPI(e, categoryUsecase, userUsecase, courseUsecase, transactionUsecase)
 
 	e.Logger.Fatal(e.Start(fmt.Sprintf(":%d", cfg.ServerPort)))
 }

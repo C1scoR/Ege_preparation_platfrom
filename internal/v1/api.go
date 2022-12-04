@@ -1,4 +1,4 @@
-package http
+package v1
 
 import (
 	"ege_preparation_platform/internal/v1/handler"
