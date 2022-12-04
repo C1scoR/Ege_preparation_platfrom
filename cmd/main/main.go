@@ -24,16 +24,16 @@ func main() {
 	}))
 	e.Use(middleware.CORS())
 
-	categoryRepo := mysql.NewMySQLCategoryRepository(&dbConn)
+	categoryRepo := mysql.NewMySQLCategoryRepository(dbConn)
 	categoryUsecase := usecase.NewCategoryUsecase(categoryRepo)
 
-	courseRepo := mysql.NewMySQLCourseRepository(&dbConn)
+	courseRepo := mysql.NewMySQLCourseRepository(dbConn)
 	courseUsecase := usecase.NewCourseUsecase(courseRepo)
 
-	userRepo := mysql.NewMySQLUserRepository(&dbConn)
+	userRepo := mysql.NewMySQLUserRepository(dbConn)
 	userUsecase := usecase.NewUserUsecase(userRepo, courseRepo)
 
-	transactionRepo := mysql.NewMySQLTransactionRepository(&dbConn)
+	transactionRepo := mysql.NewMySQLTransactionRepository(dbConn)
 	transactionUsecase := usecase.NewTransactionUsecase(transactionRepo, courseRepo)
 
 	v1.RouteAPI(e, categoryUsecase, userUsecase, courseUsecase, transactionUsecase)
